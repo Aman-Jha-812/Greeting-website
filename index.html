@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InviteCraft | Create Beautiful Invitations</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Montserrat:wght@300;400;500;600;700&family=Dancing+Script:wght@400;500;600;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    <script src="https://html2canvas.hertzen.com/dist/html2canvas.min.js"></script>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1 class="logo">InviteCraft</h1>
+            <nav>
+                <ul>
+                    <li><a href="#templates">Templates</a></li>
+                    <li><a href="#designer">Create</a></li>
+                    <li><a href="#features">Features</a></li>
+                </ul>
+            </nav>
+            <div class="mobile-menu-btn">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="container">
+                <h1>Create Stunning Invitations in Minutes</h1>
+                <p>Design beautiful, personalized invitations for any occasion with our easy-to-use tool</p>
+                <button class="cta-button" id="startCreating">Start Creating Now</button>
+            </div>
+        </section>
+
+        <section class="templates-section" id="templates">
+            <div class="container">
+                <h2>Choose a Template</h2>
+                <div class="category-tabs">
+                    <button class="tab-btn active" data-category="all">All</button>
+                    <button class="tab-btn" data-category="birthday">Birthday</button>
+                    <button class="tab-btn" data-category="wedding">Wedding</button>
+                    <button class="tab-btn" data-category="business">Business</button>
+                    <button class="tab-btn" data-category="holiday">Holiday</button>
+                </div>
+                <div class="templates-grid" id="templatesGrid">
+                    <!-- Templates will be loaded here by JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <section class="designer-section" id="designer">
+            <div class="container">
+                <h2>Design Your Invitation</h2>
+                <div class="designer-container">
+                    <div class="controls-panel">
+                        <div class="panel-tabs">
+                            <button class="panel-tab active" data-tab="content">Content</button>
+                            <button class="panel-tab" data-tab="design">Design</button>
+                            <button class="panel-tab" data-tab="layout">Layout</button>
+                        </div>
+
+                        <div class="tab-content active" id="content-tab">
+                            <div class="control-group">
+                                <h3>Event Details</h3>
+                                <div class="form-group">
+                                    <label for="eventTitle">Event Title</label>
+                                    <input type="text" id="eventTitle" placeholder="Enter event title">
+                                </div>
+                                <div class="form-group">
+                                    <label for="hostName">Host Name</label>
+                                    <input type="text" id="hostName" placeholder="Your name">
+                                </div>
+                                <div class="form-group">
+                                    <label for="eventDate">Event Date</label>
+                                    <input type="date" id="eventDate">
+                                </div>
+                                <div class="form-group">
+                                    <label for="eventTime">Event Time</label>
+                                    <input type="time" id="eventTime">
+                                </div>
+                                <div class="form-group">
+                                    <label for="eventLocation">Event Location</label>
+                                    <input type="text" id="eventLocation" placeholder="Enter event location">
+                                </div>
+                                <div class="form-group">
+                                    <label for="eventDescription">Description</label>
+                                    <textarea id="eventDescription" placeholder="Enter event description"></textarea>
+                                </div>
+                                <div class="form-group">
+                                    <label for="rsvpInfo">RSVP Information</label>
+                                    <input type="text" id="rsvpInfo" placeholder="RSVP by date or contact info">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="tab-content" id="design-tab">
+                            <div class="control-group">
+                                <h3>Design Options</h3>
+                                <div class="form-group">
+                                    <label for="templateSelect">Template</label>
+                                    <select id="templateSelect">
+                                        <!-- Templates will be populated by JS -->
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="colorPicker">Background Color</label>
+                                    <input type="color" id="colorPicker" value="#f8f8f8">
+                                </div>
+                                <div class="form-group">
+                                    <label for="fontSelect">Font Style</label>
+                                    <select id="fontSelect">
+                                        <option value="'Montserrat', sans-serif">Modern</option>
+                                        <option value="'Playfair Display', serif">Elegant</option>
+                                        <option value="'Dancing Script', cursive">Handwritten</option>
+                                        <option value="'Roboto', sans-serif">Clean</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="textColorPicker">Text Color</label>
+                                    <input type="color" id="textColorPicker" value="#333333">
+                                </div>
+                                <div class="form-group">
+                                    <label for="accentColorPicker">Accent Color</label>
+                                    <input type="color" id="accentColorPicker" value="#6a5acd">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="tab-content" id="layout-tab">
+                            <div class="control-group">
+                                <h3>Layout Options</h3>
+                                <div class="form-group">
+                                    <label for="layoutSelect">Layout Style</label>
+                                    <select id="layoutSelect">
+                                        <option value="centered">Centered</option>
+                                        <option value="left-aligned">Left Aligned</option>
+                                        <option value="split">Split Layout</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="textAlignment">Text Alignment</label>
+                                    <select id="textAlignment">
+                                        <option value="center">Center</option>
+                                        <option value="left">Left</option>
+                                        <option value="right">Right</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label>Show Elements</label>
+                                    <div class="checkbox-group">
+                                        <label class="checkbox-label">
+                                            <input type="checkbox" id="showDate" checked>
+                                            <span class="checkmark"></span>
+                                            Show Date
+                                        </label>
+                                        <label class="checkbox-label">
+                                            <input type="checkbox" id="showTime" checked>
+                                            <span class="checkmark"></span>
+                                            Show Time
+                                        </label>
+                                        <label class="checkbox-label">
+                                            <input type="checkbox" id="showLocation" checked>
+                                            <span class="checkmark"></span>
+                                            Show Location
+                                        </label>
+                                        <label class="checkbox-label">
+                                            <input type="checkbox" id="showRSVP" checked>
+                                            <span class="checkmark"></span>
+                                            Show RSVP
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="preview-panel">
+                        <div class="preview-container">
+                            <div class="invitation-preview" id="invitationPreview">
+                                <div class="invitation-content centered">
+                                    <h2 id="previewTitle">Your Event Title</h2>
+                                    <p id="previewHost">Hosted by: <span id="previewHostName">Your Name</span></p>
+                                    <p id="previewDescription">Event description will appear here</p>
+                                    <div class="event-details">
+                                        <p class="detail-item" id="previewDateItem"><strong>Date:</strong> <span id="previewDate">Select a date</span></p>
+                                        <p class="detail-item" id="previewTimeItem"><strong>Time:</strong> <span id="previewTime">Select a time</span></p>
+                                        <p class="detail-item" id="previewLocationItem"><strong>Location:</strong> <span id="previewLocation">Event location</span></p>
+                                    </div>
+                                    <div class="rsvp-section" id="previewRSVP">
+                                        <p><strong>RSVP:</strong> <span id="previewRSVPInfo">Please RSVP by date</span></p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="preview-actions">
+                            <button id="viewBtn" class="action-btn">View Full Screen</button>
+                            <button id="downloadBtn" class="action-btn primary">Download as Image</button>
+                            <button id="shareBtn" class="action-btn">Share</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="features" id="features">
+            <div class="container">
+                <h2>Why Choose InviteCraft?</h2>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">🎨</div>
+                        <h3>Easy Customization</h3>
+                        <p>Create personalized invitations with our intuitive design tools. Change colors, fonts, and layouts with a single click.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">📱</div>
+                        <h3>Responsive Design</h3>
+                        <p>Your invitations will look great on any device. Preview how they'll appear on mobile, tablet, and desktop.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">💾</div>
+                        <h3>Instant Download</h3>
+                        <p>Download your creation in high quality with one click. Share digitally or print for physical invitations.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🚀</div>
+                        <h3>Quick & Easy</h3>
+                        <p>Create beautiful invitations in minutes, not hours. No design experience needed!</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>InviteCraft</h3>
+                    <p>Create beautiful invitations for any occasion with our easy-to-use online tool.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#templates">Templates</a></li>
+                        <li><a href="#designer">Create</a></li>
+                        <li><a href="#features">Features</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="#">Help Center</a></li>
+                        <li><a href="#">Contact Us  <link rel="stylesheet" href="amank837197@gmail.com"></a></li>
+                        <li><a href="#">FAQ</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 InviteCraft. All rights reserved. Created by Aman Jha.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal for full screen preview -->
+    <div id="previewModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Your Invitation Preview</h2>
+            <div id="modalPreview"></div>
+            <div class="modal-actions">
+                <button id="modalDownloadBtn" class="action-btn primary">Download</button>
+                <button id="modalCloseBtn" class="action-btn">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Share Modal -->
+    <div id="shareModal" class="modal">
+        <div class="modal-content share-modal">
+            <span class="close">&times;</span>
+            <h2>Share Your Invitation</h2>
+            <div class="share-options">
+                <button class="share-option" data-method="link">
+                    <span class="share-icon">🔗</span>
+                    Copy Link
+                </button>
+                <button class="share-option" data-method="email">
+                    <span class="share-icon">✉️</span>
+                    Email
+                </button>
+                <button class="share-option" data-method="social">
+                    <span class="share-icon">📱</span>
+                    Social Media
+                </button>
+            </div>
+            <div class="share-link-container">
+                <input type="text" id="shareLink" readonly>
+                <button id="copyLinkBtn">Copy</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="templates.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
